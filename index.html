@@ -473,10 +473,9 @@
             dotsContainer.appendChild(dot);
         });
 
-        const cards = document.querySelectorAll('.package-card');
+                const cards = document.querySelectorAll('.package-card');
         const dots = document.querySelectorAll('.dot');
-
-                let currentIndex = 0;
+        let currentIndex = 0;
 
         function updateWhatsAppLink(index) {
             currentIndex = index;
@@ -488,10 +487,9 @@
                             "تاريخ الرحلة: " + pkg.date;
             
             const encodedMessage = encodeURIComponent(message);
-            whatsappBtn.href = "https://wa.me" + CONFIG.whatsappNumber + "?text=" + encodedMessage;
+            whatsappBtn.href = "https://whatsapp.com" + CONFIG.whatsappNumber + "&text=" + encodedMessage;
         }
 
-        // دالة ذكية لحساب البطاقة الموجودة في منتصف الشاشة بدقة
         function detectActiveCard() {
             const containerRect = carousel.getBoundingClientRect();
             const containerCenter = containerRect.left + containerRect.width / 2;
@@ -518,35 +516,7 @@
         }
 
         carousel.addEventListener('scroll', detectActiveCard);
-        
-        // تحديث إضافي لحظة الضغط على زر واتساب لضمان الدقة
-        whatsappBtn.addEventListener('click', () => {
-            detectActiveCard();
-        });
-
-        // تفعيل الرابط للباقة الأولى عند فتح الصفحة
-        updateWhatsAppLink(0);
-    </script>
-
-
-        carousel.addEventListener('scroll', () => {
-            const center = carousel.scrollLeft + carousel.offsetWidth / 2;
-            let closestIndex = 0;
-            let minDistance = Infinity;
-
-            cards.forEach((card, index) => {
-                const cardCenter = card.offsetLeft + card.offsetWidth / 2;
-                const distance = Math.abs(center - cardCenter);
-                if (distance < minDistance) {
-                    minDistance = distance;
-                    closestIndex = index;
-                }
-            });
-
-            cards.forEach((c, i) => c.classList.toggle('active', i === closestIndex));
-            dots.forEach((d, i) => d.classList.toggle('active', i === closestIndex));
-            updateWhatsAppLink(closestIndex);
-        });
+        whatsappBtn.addEventListener('click', detectActiveCard);
 
         updateWhatsAppLink(0);
     </script>
