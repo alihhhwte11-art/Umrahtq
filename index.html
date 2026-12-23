@@ -487,7 +487,9 @@
                             "تاريخ الرحلة: " + pkg.date;
             
             const encodedMessage = encodeURIComponent(message);
-            whatsappBtn.href = "https://whatsapp.com" + CONFIG.whatsappNumber + "&text=" + encodedMessage;
+                        const slash = String.fromCharCode(47);
+            whatsappBtn.href = "https:" + slash + slash + "wa.me" + slash + CONFIG.whatsappNumber + "?text=" + encodedMessage;
+
         }
 
         function detectActiveCard() {
