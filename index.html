@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>باقات العمرة</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #f4efe6;
+            --bg-card: #ffffff;
+            --bg-box: #f7f4ee;
+            --text-dark: #2c241b;
+            --text-muted: #7a6f63;
+            --gold-primary: #b88c46;
+            --gold-light: #e8dcc4;
+            --brown-badge: #5c4938;
+            --whatsapp-green: #25d366;
+            --whatsapp-dark: #1ebe5d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 20px 16px 10px;
+        }
+
+        .agency-logo {
+            width: 54px;
+            height: 54px;
+            background-color: var(--text-dark);
+            color: var(--gold-light);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .agency-name {
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--text-dark);
+        }
+
+        .agency-info {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 2px;
+            margin-bottom: 14px;
+        }
+
+        .main-title {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .sub-title {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .carousel-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            gap: 14px;
+            padding: 16px 10vw;
+            scrollbar-width: none;
+        }
+
+        .carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .package-card {
+            flex: 0 0 80vw;
+            max-width: 360px;
+            scroll-snap-align: center;
+            background: var(--bg-card);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 10px 25px rgba(44, 36, 27, 0.06);
+            border: 1px solid rgba(184, 140, 70, 0.15);
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            opacity: 0.65;
+            transform: scale(0.95);
+        }
+
+        .package-card.active {
+            opacity: 1;
+            transform: scale(1);
+            border: 1.5px solid var(--gold-primary);
+            box-shadow: 0 14px 30px rgba(44, 36, 27, 0.1);
+        }
+
+        .badges {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-type {
+            background-color: #ebe4d8;
+            color: var(--brown-badge);
+        }
+
+        .badge-season {
+            background-color: var(--gold-primary);
+            color: #ffffff;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .pkg-title {
+            font-size: 17px;
+            font-weight: 800;
+            line-height: 1.35;
+            color: var(--text-dark);
+        }
+
+        .price-box {
+            text-align: left;
+            flex-shrink: 0;
+        }
+
+        .price-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .price-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1.1;
+        }
+
+        .price-currency {
+            font-size: 10px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: block;
+        }
+
+        .details-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .detail-item {
+            background-color: var(--bg-box);
+            border-radius: 12px;
+            padding: 10px 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .detail-item.highlight {
+            border: 1px solid rgba(184, 140, 70, 0.35);
+            background-color: #fbf9f5;
+        }
+
+        .detail-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #ebe4d8;
+            color: var(--brown-badge);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+        }
+
+        .detail-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .detail-value {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .includes-box {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px dashed #e0d8c8;
+            font-size: 11.5px;
+            color: var(--text-muted);
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .dots-indicator {
+            display: flex;
+            justify-content: center;
+            gap: 6px;
+            margin: 6px 0 12px;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #d5cbb8;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            width: 20px;
+            border-radius: 10px;
+            background-color: var(--gold-primary);
+        }
+
+        footer {
+            padding: 10px 16px 22px;
+            text-align: center;
+            max-width: 440px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .online-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #ffffff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #1e8e3e;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 8px;
+        }
+
+        .online-dot {
+            width: 7px;
+            height: 7px;
+            background-color: var(--whatsapp-green);
+            border-radius: 50%;
+        }
+
+        .whatsapp-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background-color: var(--whatsapp-green);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.3);
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        .whatsapp-btn:active {
+            transform: scale(0.98);
+            background-color: var(--whatsapp-dark);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="agency-logo">🕋</div>
+        <div class="agency-name" id="agencyName">وكالة النور للحج والعمرة</div>
+        <div class="agency-info" id="agencyInfo">دمشق - شارع 29 أيار • سجل تجاري 97247</div>
+        <h1 class="main-title">باقات العمرة</h1>
+        <p class="sub-title">اسحب لليمين أو اليسار واختر الباقة المناسبة لك</p>
+    </header>
+
+    <main>
+        <div class="carousel-container" id="carousel"></div>
+        <div class="dots-indicator" id="dots"></div>
+    </main>
+
+    <footer>
+        <div class="online-status">
+            <span class="online-dot"></span>
+            متصل الآن للرد على استفساراتكم
+        </div>
+        <p class="whatsapp-hint">الرسالة جاهزة بالواتساب — بس اكبس «إرسال» ومنرد عليك 👇</p>
+        <a href="#" target="_blank" class="whatsapp-btn" id="whatsappBtn">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+            </svg>
+            تواصل معنا عبر واتساب
+        </a>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 1. قسم الإعدادات (عدّل بيانات الزبون من هنا)
+        // ==========================================
+        const CONFIG = {
+            agencyName: "وكالة النور للحج والعمرة",
+            agencyInfo: "دمشق - شارع 29 أيار • سجل تجاري 97247",
+            currency: "ليرة سورية جديدة",
+            whatsappNumber: "963900000000"
+        };
+
+        // ==========================================
+        // 2. قائمة الباقات (يمكنك التعديل أو الإضافة بسهولة)
+        // ==========================================
+        const PACKAGES = [
+            {
+                type: "🚌 عمرة براً",
+                season: "عطلة الانتصاف",
+                title: "عمرة براً المدينة أولاً — 15 كانون الثاني",
+                price: "58,600",
+                date: "15 كانون الثاني",
+                makkahHotel: "فندق مكة المكرمة — 8 ليالي",
+                makkahHotelName: "غراند العليان",
+                madinahHotel: "فندق المدينة المنورة — 2 ليالي",
+                madinahHotelName: "روضة المختارة",
+                transport: "باصات حديثة ومكيفة VIP",
+                includes: "شاملة: التأشيرة - الإقامة الفندقية - النقل - مزارات دينية - الإرشاد الديني"
+            },
+            {
+                type: "✈️ عمرة جواً",
+                season: "4 نجوم",
+                title: "عمرة جواً اقتصادية — 17 كانون الثاني",
+                price: "117,900",
+                date: "17 كانون الثاني",
+                makkahHotel: "فندق مكة المكرمة — 7 ليالي",
+                makkahHotelName: "فلسطين مكة",
+                madinahHotel: "فندق المدينة المنورة — 3 ليالي",
+                madinahHotelName: "موفنبيك أنوار المدينة",
+                transport: "طيران مباشر + قطار الحرمين السريع",
+                includes: "شاملة: تذاكر الطيران - التأشيرة - الإفطار - قطار الحرمين - المزارات"
+            },
+            {
+                type: "🌟 عمرة مميزة",
+                season: "قريبة من الحرم",
+                title: "عمرة جواً 5 نجوم — 22 كانون الثاني",
+                price: "145,000",
+                date: "22 كانون الثاني",
+                makkahHotel: "فندق مكة المكرمة — 6 ليالي",
+                makkahHotelName: "سويس أوتيل المقام",
+                madinahHotel: "فندق المدينة المنورة — 4 ليالي",
+                madinahHotelName: "دار الإيمان إنتركونتيننتال",
+                transport: "طيران مباشر + نقل خاص VIP",
+                includes: "شاملة: الطيران - التأشيرة - بوفيه مفتوح - إطلالة مباشرة - إرشاد ديني"
+            }
+        ];
+
+        // ==========================================
+        // 3. كود تشغيل الواجهة (لا داعي لتعديله)
+        // ==========================================
+        document.getElementById('agencyName').textContent = CONFIG.agencyName;
+        document.getElementById('agencyInfo').textContent = CONFIG.agencyInfo;
+
+        const carousel = document.getElementById('carousel');
+        const dotsContainer = document.getElementById('dots');
+        const whatsappBtn = document.getElementById('whatsappBtn');
+
+        PACKAGES.forEach((pkg, index) => {
+            const card = document.createElement('div');
+            card.className = `package-card ${index === 0 ? 'active' : ''}`;
+            card.dataset.index = index;
+            card.innerHTML = `
+                <div class="badges">
+                    <span class="badge badge-type">${pkg.type}</span>
+                    <span class="badge badge-season">${pkg.season}</span>
+                </div>
+                <div class="card-header">
+                    <h2 class="pkg-title">${pkg.title}</h2>
+                    <div class="price-box">
+                        <span class="price-label">يبدأ من</span>
+                        <span class="price-value">${pkg.price}</span>
+                        <span class="price-currency">${CONFIG.currency}</span>
+                    </div>
+                </div>
+                <div class="details-list">
+                    <div class="detail-item">
+                        <div class="detail-icon">📅</div>
+                        <div class="detail-content">
+                            <span class="detail-label">تاريخ الرحلة</span>
+                            <span class="detail-value">${pkg.date}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item highlight">
+                        <div class="detail-icon">🏨</div>
+                        <div class="detail-content">
+                            <span class="detail-label">${pkg.makkahHotel}</span>
+                            <span class="detail-value">${pkg.makkahHotelName}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🕌</div>
+                        <div class="detail-content">
+                            <span class="detail-label">${pkg.madinahHotel}</span>
+                            <span class="detail-value">${pkg.madinahHotelName}</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-icon">🚍</div>
+                        <div class="detail-content">
+                            <span class="detail-label">آلية النقل</span>
+                            <span class="detail-value">${pkg.transport}</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="includes-box">${pkg.includes}</div>
+            `;
+            carousel.appendChild(card);
+
+            const dot = document.createElement('div');
+            dot.className = `dot ${index === 0 ? 'active' : ''}`;
+            dotsContainer.appendChild(dot);
+        });
+
+        const cards = document.querySelectorAll('.package-card');
+        const dots = document.querySelectorAll('.dot');
+
+        function updateWhatsAppLink(index) {
+            const pkg = PACKAGES[index];
+            const message = `السلام عليكم ${CONFIG.agencyName}،\nأرغب بالاستفسار والحجز في:\n*${pkg.title}*\nالسعر: ${pkg.price} ${CONFIG.currency}\nتاريخ الرحلة: ${pkg.date}`;
+            const encodedMessage = encodeURIComponent(message);
+            whatsappBtn.href = `https://wa.me{CONFIG.whatsappNumber}?text=${encodedMessage}`;
+        }
+
+        carousel.addEventListener('scroll', () => {
+            const center = carousel.scrollLeft + carousel.offsetWidth / 2;
+            let closestIndex = 0;
+            let minDistance = Infinity;
+
+            cards.forEach((card, index) => {
+                const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+                const distance = Math.abs(center - cardCenter);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;
+                }
+            });
+
+            cards.forEach((c, i) => c.classList.toggle('active', i === closestIndex));
+            dots.forEach((d, i) => d.classList.toggle('active', i === closestIndex));
+            updateWhatsAppLink(closestIndex);
+        });
+
+        updateWhatsAppLink(0);
+    </script>
+</body>
+</html>
