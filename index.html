@@ -481,6 +481,7 @@
             const message = `السلام عليكم ${CONFIG.agencyName}،\nأرغب بالاستفسار والحجز في:\n*${pkg.title}*\nالسعر: ${pkg.price} ${CONFIG.currency}\nتاريخ الرحلة: ${pkg.date}`;
             const encodedMessage = encodeURIComponent(message);
             whatsappBtn.href = `https://wa.me{CONFIG.whatsappNumber}?text=${encodedMessage}`;
+
         }
 
         carousel.addEventListener('scroll', () => {
